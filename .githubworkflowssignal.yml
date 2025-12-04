@@ -1,0 +1,20 @@
+name: Signal Bot
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  run-signal:
+    runs-on: ubuntu-latest
+    steps:
+    - name: دریافت سورس
+      uses: actions/checkout@v3
+    - name: نصب نیازمندی‌ها
+      run: pip install -r requirements.txt
+    - name: اجرا
+      env:
+        SMS_API_KEY: ${{ secrets.SMS_API_KEY }}
+        SMS_PHONE: ${{ secrets.SMS_PHONE }}
+      run: python bot.py
